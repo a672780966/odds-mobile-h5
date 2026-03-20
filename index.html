@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>比赛预测中心</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    body{margin:0;background:#f4f6fb;color:#172033;font-family:"PingFang SC","Microsoft YaHei UI",sans-serif}
+    .wrap{max-width:860px;margin:0 auto;padding:18px}
+    .hero{background:linear-gradient(135deg,#101828,#243b53);color:#fff;border-radius:24px;padding:20px 18px}
+    .hero h1{margin:0 0 8px 0;font-size:26px}
+    .muted{opacity:.86;font-size:13px}
+    .panel{background:#fff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 12px 30px rgba(16,24,40,.08)}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .card{background:#f8fafc;border-radius:16px;padding:14px}
+    .label{font-size:12px;color:#667085;margin-bottom:6px}
+    .value{font-size:22px;font-weight:700}
+    input,button,select{width:100%;box-sizing:border-box;border-radius:12px;padding:12px;border:1px solid #d0d5dd;font-size:15px}
+    button{background:#111827;color:#fff;border:0;font-weight:600}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #eaecf0;font-size:13px;vertical-align:top}
+    th{color:#667085}
+    .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hint{margin-top:10px;color:#667085;font-size:12px}
+    @media (min-width:760px){.grid{grid-template-columns:1.4fr .8fr .8fr}.cards{grid-template-columns:repeat(6,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>比赛预测中心</h1>
+      <div class="muted" id="machineCode">离线附件查看器</div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="panel">
+      <div class="grid">
+        <input id="fileInput" type="file" accept=".ecsv,.ble" />
+        <input id="passwordInput" type="password" placeholder="输入附件密码" />
+        <button onclick="importFile()">导入附件</button>
+      </div>
+      <div class="hint">附件加密后直接打开会是乱码，必须在这个页面里解密查看。</div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <select id="filterSelect" onchange="renderRows()">
+          <option value="全部">全部</option>
+          <option value="待结算">待结算</option>
+          <option value="命中">命中</option>
+          <option value="未中">未中</option>
+          <option value="走水">走水</option>
+          <option value="取消">取消</option>
+        </select>
+        <button onclick="copyMachineCode()">复制机器码</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>开赛</th>
+            <th>比赛</th>
+            <th>投注</th>
+            <th>赔率</th>
+            <th>结果</th>
+            <th>盈亏</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
